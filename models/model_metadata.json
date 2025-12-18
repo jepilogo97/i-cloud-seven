@@ -1,0 +1,18 @@
+{
+    "model_type": "GradientBoostingClassifier",
+    "best_params": {
+        "learning_rate": 0.1,
+        "max_depth": 3,
+        "n_estimators": 200,
+        "subsample": 1.0
+    },
+    "cv_score": 0.9451907396564329,
+    "test_accuracy": 0.9217042971595047,
+    "test_precision": 0.6930422919508867,
+    "test_recall": 0.5474137931034483,
+    "test_f1": 0.6116797110174593,
+    "test_roc_auc": 0.9543306140619842,
+    "n_features": 53,
+    "training_samples": 32950,
+    "test_samples": 8238
+}
