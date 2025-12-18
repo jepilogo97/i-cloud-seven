@@ -77,14 +77,20 @@ st.markdown("""
 def load_model_artifacts():
     """Load trained model and preprocessing artifacts"""
     try:
-        model = joblib.load('model_final.pkl')
-        scaler = joblib.load('scaler.pkl')
-        feature_names = joblib.load('feature_names.pkl')
+        # Get the directory where app.py is located
+        current_dir = os.path.dirname(os.path.abspath(__file__))
+        parent_dir = os.path.dirname(current_dir)
         
-        with open('model_metadata.json', 'r') as f:
+        # Load from models/ folder
+        model = joblib.load(os.path.join(parent_dir, 'models', 'model_final.pkl'))
+        scaler = joblib.load(os.path.join(parent_dir, 'models', 'scaler.pkl'))
+        feature_names = joblib.load(os.path.join(parent_dir, 'models', 'feature_names.pkl'))
+        
+        with open(os.path.join(parent_dir, 'models', 'model_metadata.json'), 'r') as f:
             metadata = json.load(f)
         
-        feature_importance = pd.read_csv('feature_importance.csv')
+        # Load from data/ folder
+        feature_importance = pd.read_csv(os.path.join(parent_dir, 'data', 'feature_importance.csv'))
         
         return model, scaler, feature_names, metadata, feature_importance
     except FileNotFoundError:
