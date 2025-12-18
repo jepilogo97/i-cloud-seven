@@ -536,14 +536,3 @@ This project is for educational and demonstration purposes as part of a technica
 
 ---
 
-<div align="center">
-
-## 🎉 Thank You for Reviewing!
-
-**This project demonstrates end-to-end ML expertise from data exploration to production deployment.**
-
-**Ready to explore?** Start with `docs/QUICKSTART.md` or run `streamlit run src/app.py`
-
----
-
-</div>
