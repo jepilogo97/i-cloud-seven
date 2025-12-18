@@ -22,8 +22,8 @@ import json
 
 # Configuration
 REGION = 'us-east-1'
-BUCKET_NAME = 'bank-ml-bucket'  # Change to your S3 bucket
-ROLE_ARN = 'arn:aws:iam::YOUR_ACCOUNT_ID:role/SageMakerRole'  # Change to your IAM role
+BUCKET_NAME = 'bank-ml-bucket'  # S3 bucket
+ROLE_ARN = 'arn:aws:iam::YOUR_ACCOUNT_ID:role/SageMakerRole'  # IAM role
 
 # Initialize SageMaker session
 sagemaker_session = sagemaker.Session(boto_session=boto3.Session(region_name=REGION))
@@ -345,27 +345,27 @@ def main():
     print("\n[Step 3] Creating inference script...")
     create_inference_script()
     
-    # Step 4: Train model (commented out - requires AWS credentials)
+    # Step 4: Train model
     print("\n[Step 4] Training model on SageMaker...")
     print("   ⚠️  Uncomment the following lines to actually train:")
     print("   estimator = train_model()")
     # estimator = train_model()
     
-    # Step 5: Deploy endpoint (commented out)
+    # Step 5: Deploy endpoint
     print("\n[Step 5] Deploying model endpoint...")
     print("   ⚠️  Uncomment the following lines to actually deploy:")
     print("   predictor = deploy_endpoint(estimator)")
-    # predictor = deploy_endpoint(estimator)
+    # predictor = deploy_endpoint
     
     # Step 6: Create Lambda function
     print("\n[Step 6] Creating Lambda function...")
     create_lambda_function()
     
-    # Step 7: Setup monitoring (commented out)
+    # Step 7: Setup monitoring
     print("\n[Step 7] Setting up model monitoring...")
     print("   ⚠️  Uncomment the following lines to setup monitoring:")
     print("   setup_model_monitoring('bank-deposit-predictor')")
-    # setup_model_monitoring('bank-deposit-predictor')
+    # setup_model_monitoring
     
     print("\n" + "=" * 60)
     print("✅ Deployment scripts created successfully!")
