@@ -1,6 +1,6 @@
 # 🏦 Bank Term Deposit Prediction - Technical Assessment
 
-> **Advanced Machine Learning Solution with Interactive Web Deployment**
+> **Learning Solution with Interactive Web Deployment**
 
 [![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)](https://www.python.org/)
 [![Scikit-learn](https://img.shields.io/badge/Scikit--learn-1.2+-orange.svg)](https://scikit-learn.org/)
@@ -33,7 +33,7 @@ I Cloud Seven/
 │   └── feature_importance.csv        # Feature rankings
 │
 ├── 📂 notebooks/                     # Jupyter notebooks
-│   └── bank_deposit_analysis.ipynb   # Complete analysis (START HERE)
+│   └── bank_deposit_analysis.ipynb   # Complete analysis
 │
 ├── 📂 src/                           # Source code
 │   ├── app.py                        # Streamlit web application ⭐
@@ -57,7 +57,7 @@ I Cloud Seven/
 │   └── PROJECT_STRUCTURE.md          # Structure details
 │
 ├── requirements.txt                  # Python dependencies
-├── run_app.bat                       # Quick start script (Windows)
+├── run_app.bat                       # Quick start script
 └── README.md                         # This file
 ```
 
@@ -443,6 +443,30 @@ Cross-Validation Score: 0.9441
 
 ---
 
+## 🤖 Strategic Recommendation: Generative AI
+
+**Question:** *Do you recommend using Generative AI to solve this business case? Why?*
+
+**Answer:** 
+For the **core prediction task** (classifying whether a customer will subscribe), **Generative AI (LLMs) is NOT the recommended primary tool**. Traditional Machine Learning (specifically Gradient Boosting) is far superior for this specific use case. However, Generative AI has a highly valuable **complementary role** in the ecosystem.
+
+### 1. Why Traditional ML is Better for Prediction
+*   **Performance on Tabular Data**: Algorithms like Gradient Boosting (XGBoost/LightGBM) consistently outperform LLMs on structured, tabular datasets.
+*   **Interpretability**: Feature importance and SHAP values provide clear, mathematical explanations for why a decision was made, critical for banking compliance.
+*   **Cost & Latency**: Running a Random Forest classifier is orders of magnitude faster and cheaper than querying an LLM/GPT-4 for every customer prediction.
+*   **Deterministic Output**: Banking risk models need consistent, reproducible probabilities, not the stochastic output of generative models.
+
+### 2. How Generative AI Should Be Used (The "Enhancer" Role)
+While not the prediction engine, GenAI can powerfully augment the solution:
+*   **Synthesizing Training Data**: Generate synthetic customer profiles to balance the dataset (augmenting the minority 'Yes' class) more intelligently than SMOTE.
+*   **Hyper-Personalized Scripts**: Once the ML model identifies a "High Probability" customer, GenAI can generate a *unique* call script based on that specific customer's features (e.g., "Since you just finished a student loan...").
+*   **Unstructured Data Analysis**: If the bank had call logs or chat transcripts, GenAI could extract sentiment and intent to feed as new features into the ML model.
+*   **Explanation**: An LLM can take the ML model's mathematical output and write a plain-English explanation for the bank agent (e.g., "Score: 85%. Reason: Customer has stable employment and high balance.").
+
+**Conclusion:** Use **Gradient Boosting** for the brain (prediction) and **Generative AI** for the voice (communication and explanation).
+
+---
+
 ## 🚀 Getting Started
 
 ### For Reviewers (Quick Review - 10 minutes)
@@ -486,13 +510,6 @@ Cross-Validation Score: 0.9441
    - Check visualizations in `results/`
 
 ---
-
-## 📞 Support & Contact
-
-### Project Information
-- **Created**: December 2025
-- **Purpose**: I CLOUD SEVEN - AI Engineer Technical Assessment
-- **Status**: ✅ Complete and production-ready
 
 ### Troubleshooting
 
